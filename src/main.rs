@@ -1,3 +1,5 @@
+//! EXTERNAL REQUIREMENTS: tesseract, pdfinfo (x-pdf)
+
 use async_walkdir::WalkDir;
 use chrono::{DateTime, Local, Utc};
 use colored::*;
