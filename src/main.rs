@@ -620,7 +620,7 @@ fn update_fileset(keep_going: Arc<AtomicBool>, files_set: FilesSet) {
 															// panic!("***1");
 															if file_content.text_contents.is_none() {
 																keep_going.store(false, Ordering::Relaxed);
-																panic!("{}: file \"{}/{} - {}\" has different crc, need to update database.\nBUT file_content.text_contents is None!", files_set.name, relative_path, parent_filename, file_content.filename);
+																error!("{}: file \"{}/{} - {}\" has different crc, need to update database.\nBUT file_content.text_contents is None!", files_set.name, relative_path, parent_filename, file_content.filename);
 															}
 															//meta
 															let conn = Connection::open(&db_path_metadata).unwrap();
